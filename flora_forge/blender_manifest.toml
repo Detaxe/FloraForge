@@ -1,0 +1,21 @@
+schema_version = "1.0.0"
+id = "flora_forge"
+version = "0.1.0"
+name = "FloraForge"
+tagline = "Procedural trees, shrubs, and plants for Blender"
+maintainer = "FloraForge Contributors"
+type = "add-on"
+tags = ["3D View", "Add Mesh", "Object"]
+blender_version_min = "4.2.0"
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 FloraForge Contributors"]
+
+[permissions]
+files = "Read and write FloraForge preset JSON files"
+
+[build]
+paths_exclude_pattern = [
+  "__pycache__/",
+  "/.git/",
+  "/*.zip",
+]
