@@ -10,6 +10,9 @@ ID-property API (``id_block["flora_forge_managed"]``).
 MANAGED = "flora_forge_managed"
 ROLE = "flora_forge_role"
 GENERATION = "flora_forge_generation"
+ACTIVE = "flora_forge_active"
+# Hidden leaf templates are shared by every plant and are not part of one generation.
+SHARED_GENERATION = "shared"
 
 ROLE_ROOT = "root"
 ROLE_TRUNK = "trunk"

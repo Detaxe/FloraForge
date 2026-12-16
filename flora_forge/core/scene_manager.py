@@ -208,12 +208,14 @@ def clear_generated(
     scene: bpy.types.Scene,
     *,
     roles: tuple[str, ...] | None = None,
+    generation_id: str | None = None,
 ) -> ClearResult:
     """Remove owned FloraForge objects from ``scene``.
 
-    ``roles`` limits the removal to those child collections. The root
-    collection is removed only when every role is cleared and nothing the user
-    owns remains inside it.
+    ``roles`` limits the removal to those child collections. ``generation_id``
+    limits it to one plant. Shared leaf templates stay until a full clear.
+    The root collection is removed only when every role is cleared and nothing
+    the user owns remains inside it.
     """
     scene = _require_scene(scene)
     selected: set[str] | None
@@ -245,8 +247,10 @@ def clear_generated(
                     continue
                 seen.add(pointer)
                 object_role = obj.get(ROLE)
+                generation_matches = generation_id is None or obj.get(GENERATION) == generation_id
                 owned = (
                     _has_marker(obj)
+                    and generation_matches
                     and (selected is None or object_role in selected)
                     and _only_inside(obj, hierarchy)
                 )

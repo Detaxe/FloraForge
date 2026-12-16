@@ -29,6 +29,9 @@ PANEL_IDS = (
 )
 OPERATOR_IDS = (
     "apply_species",
+    "generate",
+    "regenerate",
+    "clear",
     "randomize_seeds",
     "reset_settings",
     "save_preset",

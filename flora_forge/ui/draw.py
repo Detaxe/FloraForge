@@ -19,6 +19,11 @@ def draw_generator(layout, settings):
     column.prop(settings, "species")
     column.operator("floraforge.apply_species", text="Apply Species", icon="CHECKMARK")
     column.separator()
+    row = column.row(align=True)
+    row.operator("floraforge.generate", text="Generate", icon="ADD")
+    row.operator("floraforge.regenerate", text="Regenerate", icon="FILE_REFRESH")
+    column.operator("floraforge.clear", text="Clear", icon="TRASH")
+    column.separator()
     seeds = settings.seeds
     column.prop(seeds, "global_seed")
     column.operator("floraforge.randomize_seeds", text="Randomize", icon="FILE_REFRESH")

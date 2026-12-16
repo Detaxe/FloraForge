@@ -29,3 +29,4 @@ python3 -m unittest discover -s "${ROOT}/tests" -p "test_*.py" -v
 ZIP="$(echo "${ROOT}"/dist/flora_forge-*.zip)"
 "${BLENDER}" --background --command extension install-file -r user_default -e "${ZIP}"
 "${BLENDER}" --background --python "${ROOT}/tests/blender_smoke.py" -- "${BLENDER}"
+"${BLENDER}" --background --python "${ROOT}/tests/blender_generate.py"

@@ -5,3 +5,4 @@ dist/
 .blender/
 *.blend
 *.blend1
+!examples/floraforge_showcase.blend

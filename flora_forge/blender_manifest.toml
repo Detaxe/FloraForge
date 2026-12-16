@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "flora_forge"
-version = "0.1.0"
+version = "1.0.0"
 name = "FloraForge"
 tagline = "Procedural trees, shrubs, and plants for Blender"
 maintainer = "FloraForge Contributors"

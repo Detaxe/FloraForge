@@ -29,7 +29,8 @@ from ..core.schema import (
     enum_items,
     field_map,
 )
-from ..core.species_presets import presets_for_type
+from ..core.errors import PresetError
+from ..core.species_presets import PRESETS, get_preset, presets_for_type
 from ..preset_paths import list_user_presets
 
 _BRANCHES = field_map(BRANCH_FIELDS)
@@ -85,25 +86,52 @@ def _enum_prop(spec):
 
 
 def _species_items(self, context):
-    del context
-    plant_type = "DECIDUOUS"
-    if self is not None:
-        try:
-            plant_type = self.plant_type or "DECIDUOUS"
-        except AttributeError:
-            plant_type = "DECIDUOUS"
-    presets = presets_for_type(plant_type)
-    if not presets:
-        presets = presets_for_type("DECIDUOUS")
-    return [(preset.id, preset.label, preset.description) for preset in presets]
+    """Every species stays in the enum.
+
+    Filtering the items by plant type makes the stored species invalid for a
+    moment and Blender 5.3 logs a warning. The plant-type update moves the
+    selection onto a species of the new type instead.
+    """
+    del self, context
+    return [
+        (preset.id, preset.label, f"{preset.plant_type}: {preset.description}")
+        for preset in PRESETS
+    ]
 
 
 def _update_plant_type(self, context):
     del context
+    if getattr(_update_plant_type, "guard", False):
+        return
     presets = presets_for_type(self.plant_type)
-    valid = {preset.id for preset in presets}
-    if self.species not in valid and presets:
+    if not presets or self.species in {preset.id for preset in presets}:
+        return
+    _update_plant_type.guard = True
+    _update_species.guard = True
+    try:
         self.species = presets[0].id
+    finally:
+        _update_plant_type.guard = False
+        _update_species.guard = False
+
+
+def _update_species(self, context):
+    del context
+    if getattr(_update_species, "guard", False):
+        return
+    try:
+        preset = get_preset(self.species)
+    except PresetError:
+        return
+    if preset.plant_type == self.plant_type:
+        return
+    _update_plant_type.guard = True
+    _update_species.guard = True
+    try:
+        self.plant_type = preset.plant_type
+    finally:
+        _update_plant_type.guard = False
+        _update_species.guard = False
 
 
 def _user_preset_items(self, context):
@@ -224,6 +252,7 @@ class FloraForgeSettings(PropertyGroup):
         description="Built-in species preset. Apply Species copies it onto the settings below",
         items=_species_items,
         default=0,
+        update=_update_species,
     )
     seeds: PointerProperty(type=FloraForgeSeeds)
     structure: PointerProperty(type=FloraForgeStructure)

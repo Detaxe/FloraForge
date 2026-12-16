@@ -5,7 +5,7 @@
 ``ADDON_VERSION`` must match ``version`` in ``blender_manifest.toml``.
 """
 
-ADDON_VERSION = "0.1.0"
+ADDON_VERSION = "1.0.0"
 
 
 def addon_package() -> str:
